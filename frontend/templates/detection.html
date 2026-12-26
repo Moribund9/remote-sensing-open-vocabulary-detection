@@ -1,0 +1,245 @@
+{% extends "base.html" %}
+
+{% block title %}目标检测 - 多模态融合检测系统{% endblock %}
+
+{% block header_title %}目标检测{% endblock %}
+
+{% block content %}
+<div class="row g-4 mb-4">
+    <!-- 模型选择模块 -->
+    <div class="col-12">
+        <div class="app-card app-card-basic d-flex flex-column align-items-start shadow-sm">
+            <div class="app-card-header p-3 border-bottom-0">
+                <div class="row align-items-center gx-3">
+                    <div class="col-auto">
+                        <div class="app-icon-holder">
+                            <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-box" fill="currentColor">
+                                <path d="M8.186 1.113a.5.5 0 0 0-.372 0L1.846 3.5 8 5.961 14.154 3.5 8.186 1.113zM15 4.239l-6.5 2.6v7.922l6.5-2.6V4.24zM7.5 14.762V6.838L1 4.239v7.923l6.5 2.6zM7.443.184a1.5 1.5 0 0 1 1.114 0l7.129 2.852A.5.5 0 0 1 16 3.5v8.662a1 1 0 0 1-.629.928l-7.185 2.874a.5.5 0 0 1-.372 0L.63 13.09a1 1 0 0 1-.63-.928V3.5a.5.5 0 0 1 .314-.464L7.443.184z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <h4 class="app-card-title">模型选择</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="app-card-body px-4 w-100">
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label for="modelSelect" class="form-label">选择模型</label>
+                        <select class="form-select" id="modelSelect">
+                            <option value="">请选择模型...</option>
+                            <option value="YOLO-World">YOLO-World</option>
+                            <option value="YOLO-World-v1">YOLO-World-v1</option>
+                            <option value="YOLO-World-v2">YOLO-World-v2</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 文件上传模块 -->
+    <div class="col-12">
+        <div class="app-card app-card-basic d-flex flex-column align-items-start shadow-sm">
+            <div class="app-card-header p-3 border-bottom-0">
+                <div class="row align-items-center gx-3">
+                    <div class="col-auto">
+                        <div class="app-icon-holder">
+                            <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-upload" fill="currentColor">
+                                <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/>
+                                <path d="M7.646 1.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1-.708.708L8.5 2.707V11.5a.5.5 0 0 1-1 0V2.707L5.354 4.854a.5.5 0 1 1-.708-.708l3-3z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <h4 class="app-card-title">文件上传</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="app-card-body px-4 w-100">
+                <div class="row g-3">
+                    <!-- 左侧图片上传 -->
+                    <div class="col-md-6">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">图片上传</h5>
+                                <div class="mb-3">
+                                    <label for="imageUpload" class="form-label">选择图片文件</label>
+                                    <input class="form-control" type="file" id="imageUpload" accept="image/*">
+                                </div>
+                                <div id="imagePreview" class="mt-3 text-center">
+                                    <img id="previewImage" class="img-fluid" style="max-height: 300px; display: none;">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 右侧文本输入 -->
+                    <div class="col-md-6">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">文本输入</h5>
+                                <div class="mb-3">
+                                    <label for="textInput" class="form-label">输入文本或上传文本文件</label>
+                                    <textarea class="form-control" id="textInput" rows="5" placeholder="请输入文本..."></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="textFileUpload" class="form-label">或上传文本文件</label>
+                                    <input class="form-control" type="file" id="textFileUpload" accept=".txt">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 检测结果模块 -->
+    <div class="col-12">
+        <div class="app-card app-card-basic d-flex flex-column align-items-start shadow-sm">
+            <div class="app-card-header p-3 border-bottom-0">
+                <div class="row align-items-center gx-3">
+                    <div class="col-auto">
+                        <div class="app-icon-holder">
+                            <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-search" fill="currentColor">
+                                <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <h4 class="app-card-title">检测结果</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="app-card-body px-4 w-100">
+                <div class="row g-3">
+                    <div class="col-12">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="mb-0">检测结果</h5>
+                            <button class="btn btn-primary" id="startDetection">开始检测</button>
+                        </div>
+                        <div id="detectionResult" class="border rounded p-3" style="min-height: 200px;">
+                            <div class="text-center text-muted">
+                                <p class="mb-0">请选择模型并上传文件后开始检测</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // 图片预览
+    document.getElementById('imageUpload').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const previewImage = document.getElementById('previewImage');
+                previewImage.src = e.target.result;
+                previewImage.style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+
+    // 文本文件读取
+    document.getElementById('textFileUpload').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('textInput').value = e.target.result;
+            };
+            reader.readAsText(file);
+        }
+    });
+
+    // 开始检测
+    document.getElementById('startDetection').addEventListener('click', function() {
+        performDetection();
+    });
+
+    // 执行检测
+    async function performDetection() {
+        const modelSelect = document.getElementById('modelSelect');
+        const imageInput = document.getElementById('imageUpload');
+        const textInput = document.getElementById('textInput');
+        const resultImage = document.getElementById('resultImage');
+        const detectionResults = document.getElementById('detectionResult');
+        
+        if (!modelSelect.value || !imageInput.files[0] || !textInput.value) {
+            alert('请选择模型、上传图片并输入文本提示');
+            return;
+        }
+        
+        try {
+            // 显示加载状态
+            detectionResults.innerHTML = '<div class="text-center"><div class="spinner-border text-primary" role="status"></div></div>';
+            
+            // 首先上传图片
+            const formData = new FormData();
+            formData.append('file', imageInput.files[0]);
+            
+            const uploadResponse = await fetch('/api/upload', {
+                method: 'POST',
+                body: formData
+            });
+            
+            const uploadResult = await uploadResponse.json();
+            if (uploadResult.error) {
+                throw new Error(uploadResult.error);
+            }
+
+            // 然后进行检测
+            const detectionResponse = await fetch('/api/detect', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    image_path: uploadResult.file_path,
+                    model_name: modelSelect.value,
+                    text_prompts: textInput.value
+                })
+            });
+            
+            const result = await detectionResponse.json();
+            
+            if (result.error) {
+                throw new Error(result.error);
+            }
+
+            // 显示结果
+            detectionResults.innerHTML = `
+                <div class="row">
+                    <div class="col-md-8">
+                        <img src="${result.result_image}" class="img-fluid" alt="检测结果">
+                    </div>
+                    <div class="col-md-4">
+                        <h6>检测到的目标：</h6>
+                        <ul class="list-group">
+                            ${result.detections.map(detection => `
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    ${detection.class}
+                                    <span class="badge bg-primary rounded-pill">${(detection.confidence * 100).toFixed(2)}%</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `;
+
+        } catch (error) {
+            detectionResults.innerHTML = `<div class="alert alert-danger">检测失败: ${error.message}</div>`;
+        }
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,152 @@
+{
+    "YOLO-World": {
+        "mAP": 0.556,
+        "mAP_50": 0.75,
+        "mAP_75": 0.603,
+        "mAP_s": 0.095,
+        "mAP_m": 0.349,
+        "mAP_l": 0.697,
+        "class_precision": {
+            "airplane": 0.87,
+            "airport": 0.49,
+            "baseballfield": 0.802,
+            "basketballcourt": 0.694,
+            "bridge": 0.263,
+            "chimney": 0.789,
+            "dam": 0.34,
+            "expressway_service_area": 0.483,
+            "expressway_toll_station": 0.499,
+            "golffield": 0.499,
+            "groundtrackfield": 0.619,
+            "harbor": 0.418,
+            "overpass": 0.47,
+            "ship": 0.59,
+            "stadium": 0.717,
+            "storagetank": 0.639,
+            "tenniscourt": 0.856,
+            "trainstation": 0.287,
+            "vehicle": 0.48,
+            "windmill": 0.383
+        }
+    },
+    "YOLO-World-v1": {
+        "mAP": 0.555,
+        "mAP_50": 0.746,
+        "mAP_75": 0.597,
+        "mAP_s": 0.086,
+        "mAP_m": 0.358,
+        "mAP_l": 0.694
+    },
+    "YOLO-World-v2": {
+        "mAP": 0.587,
+        "mAP_50": 0.781,
+        "mAP_75": 0.638,
+        "mAP_s": 0.105,
+        "mAP_m": 0.391,
+        "mAP_l": 0.741,
+        "class_precision": {
+            "airplane": 0.879,
+            "airport": 0.558,
+            "baseballfield": 0.816,
+            "basketballcourt": 0.749,
+            "bridge": 0.305,
+            "chimney": 0.778,
+            "dam": 0.367,
+            "expressway_service_area": 0.548,
+            "expressway_toll_station": 0.543,
+            "golffield": 0.546,
+            "groundtrackfield": 0.655,
+            "harbor": 0.435,
+            "overpass": 0.475,
+            "ship": 0.61,
+            "stadium": 0.792,
+            "storagetank": 0.652,
+            "tenniscourt": 0.872,
+            "trainstation": 0.366,
+            "vehicle": 0.503,
+            "windmill": 0.382
+        }
+    },
+    "YOLOv8s": {
+        "mAP": 0.523,
+        "mAP_50": 0.714,
+        "class_precision": {
+            "expressway_service_area": {"precision": 0.944, "recall": 0.572, "mAP50": 0.672, "mAP": 0.529},
+            "expressway_toll_station": {"precision": 0.932, "recall": 0.499, "mAP50": 0.606, "mAP": 0.506},
+            "airplane": {"precision": 0.969, "recall": 0.664, "mAP50": 0.839, "mAP": 0.627},
+            "airport": {"precision": 0.750, "recall": 0.694, "mAP50": 0.756, "mAP": 0.528},
+            "baseballfield": {"precision": 0.965, "recall": 0.647, "mAP50": 0.775, "mAP": 0.678},
+            "basketballcourt": {"precision": 0.929, "recall": 0.859, "mAP50": 0.903, "mAP": 0.802},
+            "bridge": {"precision": 0.679, "recall": 0.384, "mAP50": 0.434, "mAP": 0.251},
+            "chimney": {"precision": 0.963, "recall": 0.719, "mAP50": 0.793, "mAP": 0.687},
+            "dam": {"precision": 0.607, "recall": 0.620, "mAP50": 0.607, "mAP": 0.332},
+            "golffield": {"precision": 0.846, "recall": 0.736, "mAP50": 0.787, "mAP": 0.585},
+            "groundtrackfield": {"precision": 0.762, "recall": 0.641, "mAP50": 0.712, "mAP": 0.557},
+            "harbor": {"precision": 0.667, "recall": 0.622, "mAP50": 0.618, "mAP": 0.424},
+            "overpass": {"precision": 0.727, "recall": 0.532, "mAP50": 0.585, "mAP": 0.403},
+            "ship": {"precision": 0.924, "recall": 0.877, "mAP50": 0.918, "mAP": 0.626},
+            "stadium": {"precision": 0.811, "recall": 0.414, "mAP50": 0.619, "mAP": 0.453},
+            "storagetank": {"precision": 0.945, "recall": 0.635, "mAP50": 0.788, "mAP": 0.547},
+            "tenniscourt": {"precision": 0.967, "recall": 0.815, "mAP50": 0.902, "mAP": 0.815},
+            "trainstation": {"precision": 0.536, "recall": 0.625, "mAP50": 0.587, "mAP": 0.312},
+            "vehicle": {"precision": 0.752, "recall": 0.474, "mAP50": 0.559, "mAP": 0.335},
+            "windmill": {"precision": 0.904, "recall": 0.754, "mAP50": 0.821, "mAP": 0.457}
+        },
+        "overall_metrics": {
+            "precision": 0.829,
+            "recall": 0.639,
+            "mAP50": 0.714,
+            "mAP": 0.523
+        },
+        "performance": {
+            "preprocess_time_ms": 0.2,
+            "inference_time_ms": 2.5,
+            "postprocess_time_ms": 0.9
+        }
+    },
+    "YOLOv5s": {
+        "mAP": 0.471,
+        "mAP_50": 0.703,
+        "class_precision": {
+            "expressway_service_area": {"precision": 0.950, "recall": 0.548, "mAP50": 0.623, "mAP": 0.420},
+            "expressway_toll_station": {"precision": 0.931, "recall": 0.567, "mAP50": 0.654, "mAP": 0.503},
+            "airplane": {"precision": 0.951, "recall": 0.783, "mAP50": 0.873, "mAP": 0.605},
+            "airport": {"precision": 0.845, "recall": 0.591, "mAP50": 0.690, "mAP": 0.380},
+            "baseballfield": {"precision": 0.955, "recall": 0.671, "mAP50": 0.754, "mAP": 0.639},
+            "basketballcourt": {"precision": 0.923, "recall": 0.872, "mAP50": 0.901, "mAP": 0.765},
+            "bridge": {"precision": 0.640, "recall": 0.438, "mAP50": 0.465, "mAP": 0.241},
+            "chimney": {"precision": 0.931, "recall": 0.755, "mAP50": 0.793, "mAP": 0.658},
+            "dam": {"precision": 0.599, "recall": 0.544, "mAP50": 0.520, "mAP": 0.237},
+            "golffield": {"precision": 0.822, "recall": 0.658, "mAP50": 0.726, "mAP": 0.420},
+            "groundtrackfield": {"precision": 0.708, "recall": 0.727, "mAP50": 0.748, "mAP": 0.546},
+            "harbor": {"precision": 0.676, "recall": 0.576, "mAP50": 0.590, "mAP": 0.347},
+            "overpass": {"precision": 0.729, "recall": 0.545, "mAP50": 0.585, "mAP": 0.369},
+            "ship": {"precision": 0.881, "recall": 0.877, "mAP50": 0.909, "mAP": 0.588},
+            "stadium": {"precision": 0.767, "recall": 0.501, "mAP50": 0.648, "mAP": 0.406},
+            "storagetank": {"precision": 0.909, "recall": 0.700, "mAP50": 0.803, "mAP": 0.526},
+            "tenniscourt": {"precision": 0.953, "recall": 0.840, "mAP50": 0.892, "mAP": 0.768},
+            "trainstation": {"precision": 0.515, "recall": 0.595, "mAP50": 0.499, "mAP": 0.238},
+            "vehicle": {"precision": 0.679, "recall": 0.537, "mAP50": 0.587, "mAP": 0.337},
+            "windmill": {"precision": 0.888, "recall": 0.757, "mAP50": 0.807, "mAP": 0.418}
+        },
+        "overall_metrics": {
+            "precision": 0.813,
+            "recall": 0.654,
+            "mAP50": 0.703,
+            "mAP": 0.471
+        },
+        "performance": {
+            "preprocess_time_ms": 0.1,
+            "inference_time_ms": 2.0,
+            "nms_time_ms": 0.9,
+            "fps": 334.103,
+            "input_shape": [8, 3, 800, 800]
+        },
+        "model_info": {
+            "layers": 157,
+            "parameters": 7064065,
+            "gradients": 0,
+            "gflops": 15.9
+        }
+    }
+} 

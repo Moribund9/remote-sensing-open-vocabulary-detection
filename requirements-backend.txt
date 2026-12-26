@@ -1,0 +1,18 @@
+# Core model stack
+# Install a CUDA-compatible PyTorch build for the target machine when needed.
+torch==2.0.1
+torchvision==0.15.2
+mmengine==0.10.3
+mmcv==2.0.0
+mmdet==3.0.0
+mmyolo==0.6.0
+transformers==4.36.2
+timm==0.6.13
+supervision
+albumentations
+opencv-python==4.8.0.76
+numpy==1.24.3
+Pillow==10.0.0
+
+# Optional utilities used by some demos
+openmim

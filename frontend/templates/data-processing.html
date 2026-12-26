@@ -1,0 +1,267 @@
+{% extends "base.html" %}
+
+{% block title %}模型上传 - 多模态融合检测系统{% endblock %}
+
+{% block header_title %}模型上传{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- 模型上传卡片 -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="card-title mb-0">上传模型</h5>
+        </div>
+        <div class="card-body">
+            <form id="uploadModelForm" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label for="modelName" class="form-label">模型名称</label>
+                    <input type="text" class="form-control" id="modelName" name="name" required>
+                </div>
+                <div class="mb-3">
+                    <label for="modelFile" class="form-label">模型文件</label>
+                    <input type="file" class="form-control" id="modelFile" name="model" accept=".pt,.pth" required>
+                    <div class="form-text">支持.pt和.pth格式的模型文件</div>
+                </div>
+                <button type="submit" class="btn btn-success">
+                    <i class="fas fa-upload me-2"></i>上传模型
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 模型列表卡片 -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="card-title mb-0">模型列表</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>模型名称</th>
+                            <th>上传时间</th>
+                            <th>mAP</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="modelList">
+                        <!-- 模型列表将通过JavaScript动态加载 -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- 模型评估卡片 -->
+    <div class="card">
+        <div class="card-header">
+            <h5 class="card-title mb-0">模型评估</h5>
+        </div>
+        <div class="card-body">
+            <form id="evaluateForm">
+                <div class="mb-3">
+                    <label for="evaluateModel" class="form-label">选择模型</label>
+                    <select class="form-select" id="evaluateModel" required>
+                        <option value="">请选择要评估的模型</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">开始评估</button>
+            </form>
+            
+            <div class="mt-4" id="evaluationResults" style="display: none;">
+                <h6>评估结果</h6>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="card bg-primary text-white">
+                            <div class="card-body">
+                                <h6 class="card-title">mAP</h6>
+                                <h3 class="mb-0" id="mapValue">0%</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card bg-success text-white">
+                            <div class="card-body">
+                                <h6 class="card-title">mAP@0.5</h6>
+                                <h3 class="mb-0" id="map50Value">0%</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card bg-info text-white">
+                            <div class="card-body">
+                                <h6 class="card-title">mAP@0.75</h6>
+                                <h3 class="mb-0" id="map75Value">0%</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-3">
+                    <div class="col-md-4">
+                        <div class="card bg-warning text-white">
+                            <div class="card-body">
+                                <h6 class="card-title">mAP-Small</h6>
+                                <h3 class="mb-0" id="mapSValue">0%</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card bg-danger text-white">
+                            <div class="card-body">
+                                <h6 class="card-title">mAP-Medium</h6>
+                                <h3 class="mb-0" id="mapMValue">0%</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card bg-secondary text-white">
+                            <div class="card-body">
+                                <h6 class="card-title">mAP-Large</h6>
+                                <h3 class="mb-0" id="mapLValue">0%</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// 加载模型列表
+function loadModels() {
+    fetch('/api/models')
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === 'success') {
+                const modelList = document.getElementById('modelList');
+                const evaluateModel = document.getElementById('evaluateModel');
+                modelList.innerHTML = '';
+                evaluateModel.innerHTML = '<option value="">请选择要评估的模型</option>';
+                
+                data.data.forEach(model => {
+                    // 添加到模型列表
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${model.name}</td>
+                        <td>${new Date(model.uploaded_at).toLocaleString()}</td>
+                        <td>${model.map ? model.map.toFixed(2) + '%' : '未评估'}</td>
+                        <td>
+                            <button class="btn btn-sm btn-danger" onclick="deleteModel('${model.name}')">删除</button>
+                        </td>
+                    `;
+                    modelList.appendChild(row);
+                    
+                    // 添加到评估下拉框
+                    const option = document.createElement('option');
+                    option.value = model.name;
+                    option.textContent = model.name;
+                    evaluateModel.appendChild(option);
+                });
+            }
+        })
+        .catch(error => {
+            console.error('加载模型列表失败:', error);
+            alert('加载模型列表失败');
+        });
+}
+
+// 处理模型上传
+document.getElementById('uploadModelForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    const submitButton = this.querySelector('button[type="submit"]');
+    submitButton.disabled = true;
+    
+    fetch('/api/models', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.status === 'success') {
+            alert('模型上传成功');
+            this.reset();
+            loadModels();
+        } else {
+            alert(data.message || '上传失败');
+        }
+    })
+    .catch(error => {
+        console.error('上传模型失败:', error);
+        alert('上传模型失败');
+    })
+    .finally(() => {
+        submitButton.disabled = false;
+    });
+});
+
+// 删除模型
+function deleteModel(modelName) {
+    if (confirm(`确定要删除模型 "${modelName}" 吗？`)) {
+        fetch(`/api/models/${modelName}`, {
+            method: 'DELETE'
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === 'success') {
+                alert('模型删除成功');
+                loadModels();
+            } else {
+                alert(data.message || '删除失败');
+            }
+        })
+        .catch(error => {
+            console.error('删除模型失败:', error);
+            alert('删除模型失败');
+        });
+    }
+}
+
+// 评估模型
+document.getElementById('evaluateForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const modelName = document.getElementById('evaluateModel').value;
+    if (!modelName) {
+        alert('请选择要评估的模型');
+        return;
+    }
+    
+    fetch(`/api/models/${encodeURIComponent(modelName)}/evaluate`, {
+        method: 'POST'
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.status === 'success') {
+            const results = document.getElementById('evaluationResults');
+            const metrics = data.data.metrics;
+            
+            document.getElementById('mapValue').textContent = metrics.map.toFixed(2) + '%';
+            document.getElementById('map50Value').textContent = metrics.map_50.toFixed(2) + '%';
+            document.getElementById('map75Value').textContent = metrics.map_75.toFixed(2) + '%';
+            document.getElementById('mapSValue').textContent = metrics.map_s.toFixed(2) + '%';
+            document.getElementById('mapMValue').textContent = metrics.map_m.toFixed(2) + '%';
+            document.getElementById('mapLValue').textContent = metrics.map_l.toFixed(2) + '%';
+            
+            results.style.display = 'block';
+            
+            // 重新加载模型列表以更新mAP值
+            loadModels();
+        } else {
+            alert(data.message || '评估失败');
+        }
+    })
+    .catch(error => {
+        console.error('评估失败:', error);
+        alert('评估失败');
+    });
+});
+
+// 页面加载完成后加载模型列表
+document.addEventListener('DOMContentLoaded', loadModels);
+</script>
+{% endblock %} 

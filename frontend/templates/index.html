@@ -1,0 +1,270 @@
+{% extends "base.html" %}
+
+{% block title %}概览 - 多模态融合检测系统{% endblock %}
+
+{% block header_title %}系统概览{% endblock %}
+
+{% block content %}
+<div class="row g-4 mb-4">
+				    <!-- 系统状态卡片 -->
+				    <div class="col-12 col-lg-6">
+        <div class="app-card app-card-basic d-flex flex-column align-items-start shadow-sm">
+            <div class="app-card-header p-3 border-bottom-0">
+                <div class="row align-items-center gx-3">
+								    <div class="col-auto">
+									    <div class="app-icon-holder">
+                            <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-cpu" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" d="M5 0a.5.5 0 0 1 .5.5V2h1V.5a.5.5 0 0 1 1 0V2h1V.5a.5.5 0 0 1 1 0V2h1V.5a.5.5 0 0 1 1 0V2A2.5 2.5 0 0 1 14 4.5h1.5a.5.5 0 0 1 0 1H14v1h1.5a.5.5 0 0 1 0 1H14v1h1.5a.5.5 0 0 1 0 1H14v1h1.5a.5.5 0 0 1 0 1H14a2.5 2.5 0 0 1-2.5 2.5v1.5a.5.5 0 0 1-1 0V14h-1v1.5a.5.5 0 0 1-1 0V14h-1v1.5a.5.5 0 0 1-1 0V14h-1v1.5a.5.5 0 0 1-1 0V14A2.5 2.5 0 0 1 2 11.5H.5a.5.5 0 0 1 0-1H2v-1H.5a.5.5 0 0 1 0-1H2v-1H.5a.5.5 0 0 1 0-1H2v-1H.5a.5.5 0 0 1 0-1H2A2.5 2.5 0 0 1 4.5 2V.5A.5.5 0 0 1 5 0zm-.5 3A1.5 1.5 0 0 0 3 4.5v7A1.5 1.5 0 0 0 4.5 13h7a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 11.5 3h-7zM5 6.5A1.5 1.5 0 0 1 6.5 5h3A1.5 1.5 0 0 1 11 6.5v3A1.5 1.5 0 0 1 9.5 11h-3A1.5 1.5 0 0 1 5 9.5v-3zM6.5 6a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3z"/>
+										    </svg>
+									    </div>
+								    </div>
+                    <div class="col-auto">
+									    <h4 class="app-card-title">系统状态</h4>
+								    </div>
+							    </div>
+						    </div>
+            <div class="app-card-body px-4 w-100">
+                <div class="row g-4">
+                    <div class="col-6 col-md-4">
+                        <div class="stats-figure">
+                            <h4 id="gpu-usage">--</h4>
+                            <div class="stats-meta">GPU使用率</div>
+								    </div>
+							    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="stats-figure">
+                            <h4 id="memory-usage">--</h4>
+                            <div class="stats-meta">内存使用率</div>
+								    </div>
+							    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="stats-figure">
+                            <h4 id="disk-usage">--</h4>
+                            <div class="stats-meta">磁盘使用率</div>
+								    </div>
+							    </div>
+							    </div>
+						    </div>
+					    </div>
+				    </div>
+				    
+				    <!-- 数据集统计卡片 -->
+				    <div class="col-12 col-lg-6">
+        <div class="app-card app-card-basic d-flex flex-column align-items-start shadow-sm">
+            <div class="app-card-header p-3 border-bottom-0">
+                <div class="row align-items-center gx-3">
+								    <div class="col-auto">
+									    <div class="app-icon-holder">
+										    <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-bar-chart" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" d="M4 11H2v3h2v-3zm5-4H7v7h2V7zm5-5h-2v12h2V2zm-2-1a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1h-2zM6 7a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7zm-5 4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1v-3z"/>
+										    </svg>
+									    </div>
+								    </div>
+                    <div class="col-auto">
+									    <h4 class="app-card-title">数据集统计</h4>
+								    </div>
+							    </div>
+						    </div>
+            <div class="app-card-body px-4 w-100">
+							    <div class="row g-4">
+                    <div class="col-6 col-md-4">
+									    <div class="stats-figure">
+                            <h4 id="total-datasets">--</h4>
+                            <div class="stats-meta">数据集总数</div>
+									    </div>
+								    </div>
+                    <div class="col-6 col-md-4">
+									    <div class="stats-figure">
+                            <h4 id="total-images">--</h4>
+                            <div class="stats-meta">图像总数</div>
+									    </div>
+								    </div>
+                    <div class="col-6 col-md-4">
+									    <div class="stats-figure">
+                            <h4 id="total-annotations">--</h4>
+                            <div class="stats-meta">标注总数</div>
+								    </div>
+									    </div>
+								    </div>
+							    </div>
+						    </div>
+					    </div>
+				    </div>
+				    
+<!-- 快速导航模块 -->
+<div class="row g-4 mb-4">
+    <div class="col-12">
+        <div class="app-card app-card-basic d-flex flex-column align-items-start shadow-sm">
+            <div class="app-card-header p-3 border-bottom-0">
+                <div class="row align-items-center gx-3">
+								    <div class="col-auto">
+									    <div class="app-icon-holder">
+                            <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-grid-3x3" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M0 1.5A1.5 1.5 0 0 1 1.5 0h13A1.5 1.5 0 0 1 16 1.5v13a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 14.5v-13zM1.5 1a.5.5 0 0 0-.5.5V5h4V1H1.5zM5 6H1v4h4V6zm1 4h4V6H6v4zm-1 1H1v3.5a.5.5 0 0 0 .5.5H5v-4zm1 0h4v4H6v-4zm5 0v4h3.5a.5.5 0 0 0 .5-.5V11h-4zm0-1h4V6h-4v4zm0-5h4V1.5a.5.5 0 0 0-.5-.5H11v4zm-1 0V1H6v4h4z"/>
+										    </svg>
+									    </div>
+								    </div>
+                    <div class="col-auto">
+                        <h4 class="app-card-title">快速导航</h4>
+								    </div>
+							    </div>
+						    </div>
+            <div class="app-card-body px-4 w-100">
+                <div class="row g-4">
+                    <!-- 数据集管理 -->
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <a href="{{ url_for('dataset') }}" class="text-decoration-none">
+                            <div class="app-card app-card-basic d-flex flex-column align-items-center text-center p-4 h-100">
+                                <div class="app-icon-holder mb-3">
+                                    <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-folder" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M.54 3.87L.5 3a2 2 0 0 1 2-2h3.672a2 2 0 0 1 1.414.586l.828.828A2 2 0 0 0 9.828 3h3.982a2 2 0 0 1 1.992 2.181l-.637 7A2 2 0 0 1 13.174 14H2.826a2 2 0 0 1-1.991-1.819l-.637-7a1.99 1.99 0 0 1 .342-1.31zM2.19 4a1 1 0 0 0-.996 1.09l.637 7a1 1 0 0 0 .995.91h10.348a1 1 0 0 0 .995-.91l.637-7A1 1 0 0 0 13.81 4H2.19zm4.69-1.707A1 1 0 0 0 6.172 2H2.5a1 1 0 0 0-1 .981l.006.139C1.72 3.042 1.95 3 2.19 3h5.396l-.707-.707z"/>
+                                    </svg>
+                                </div>
+                                <h5 class="mb-2">数据集管理</h5>
+                                <p class="text-muted mb-0">上传、管理和组织数据集</p>
+                            </div>
+                        </a>
+                    </div>
+                    
+                    <!-- 数据预处理 -->
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <a href="{{ url_for('data_processing') }}" class="text-decoration-none">
+                            <div class="app-card app-card-basic d-flex flex-column align-items-center text-center p-4 h-100">
+                                <div class="app-icon-holder mb-3">
+                                    <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-image" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd" d="M14.002 2h-12a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1zm-12-1a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2h-12z"/>
+                                        <path d="M10.648 8.646a.5.5 0 0 1 .577-.093l1.777 1.947V14h-12v-1l2.646-2.354a.5.5 0 0 1 .63-.062l2.66 1.773 3.71-3.71z"/>
+                                    </svg>
+                                </div>
+                                <h5 class="mb-2">模型管理</h5>
+                                <p class="text-muted mb-0">模型上传</p>
+                            </div>
+                        </a>
+                    </div>
+                    
+                    <!-- 目标检测 -->
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <a href="{{ url_for('detection') }}" class="text-decoration-none">
+                            <div class="app-card app-card-basic d-flex flex-column align-items-center text-center p-4 h-100">
+                                <div class="app-icon-holder mb-3">
+                                    <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-search" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd" d="M10.442 10.442a1 1 0 0 1 1.415 0l3.85 3.85a1 1 0 0 1-1.414 1.415l-3.85-3.85a1 1 0 0 1 0-1.415z"/>
+                                        <path fill-rule="evenodd" d="M6.5 12a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11zM13 6.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0z"/>
+                                    </svg>
+                                </div>
+                                <h5 class="mb-2">目标检测</h5>
+                                <p class="text-muted mb-0">小目标检测和结果可视化</p>
+                            </div>
+                        </a>
+                    </div>
+                    
+                    <!-- 性能评估 -->
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <a href="{{ url_for('evaluation') }}" class="text-decoration-none">
+                            <div class="app-card app-card-basic d-flex flex-column align-items-center text-center p-4 h-100">
+                                <div class="app-icon-holder mb-3">
+                                    <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-bar-chart" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd" d="M4 11H2v3h2v-3zm5-4H7v7h2V7zm5-5h-2v12h2V2zm-2-1a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1h-2zM6 7a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7zm-5 4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1v-3z"/>
+                                    </svg>
+                                </div>
+                                <h5 class="mb-2">性能评估</h5>
+                                <p class="text-muted mb-0">模型评估和结果分析</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+							    </div>
+						    </div>
+					    </div>
+				    </div>
+				    
+<!-- 最近活动 -->
+<div class="row">
+    <div class="col-12">
+        <div class="app-card app-card-basic d-flex flex-column align-items-start shadow-sm">
+            <div class="app-card-header p-3 border-bottom-0">
+                <div class="row align-items-center gx-3">
+								    <div class="col-auto">
+									    <div class="app-icon-holder">
+										    <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-clock-history" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71V3.5z"/>
+                                <path fill-rule="evenodd" d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0z"/>
+										    </svg>
+									    </div>
+								    </div>
+                    <div class="col-auto">
+									    <h4 class="app-card-title">最近活动</h4>
+								    </div>
+							    </div>
+						    </div>
+            <div class="app-card-body px-4 w-100">
+                <div class="activity-list" id="recent-activities">
+                    <!-- 活动列表将通过JavaScript动态更新 -->
+							    </div>
+						    </div>
+					    </div>
+				    </div>
+			    </div>
+{% endblock %}
+
+{% block extra_js %}
+    <script>
+    // 更新系统状态
+    function updateSystemStatus() {
+        fetch('/api/system-status')
+            .then(response => response.json())
+            .then(response => {
+                if (response.status === 'success') {
+                    const data = response.data;
+                    
+                    // 更新系统状态
+                document.getElementById('gpu-usage').textContent = data.system.gpu_usage + '%';
+                document.getElementById('memory-usage').textContent = data.system.memory_usage + '%';
+                document.getElementById('disk-usage').textContent = data.system.disk_usage + '%';
+                    
+                    // 更新数据集统计
+                document.getElementById('total-datasets').textContent = data.datasets.total_datasets;
+                document.getElementById('total-images').textContent = data.datasets.total_samples;
+                document.getElementById('total-annotations').textContent = data.datasets.total_annotations;
+                
+                // 更新最近活动
+                const activitiesList = document.getElementById('recent-activities');
+                activitiesList.innerHTML = '';
+                
+                if (data.recent_activities && data.recent_activities.length > 0) {
+                    data.recent_activities.forEach(activity => {
+                        const activityItem = document.createElement('div');
+                        activityItem.className = 'activity-item';
+                        activityItem.innerHTML = `
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong>${activity.type}</strong>
+                                    <p class="mb-0 text-muted">${activity.description}</p>
+                                </div>
+                                    <small class="text-muted">${activity.timestamp}</small>
+                            </div>
+                        `;
+                        activitiesList.appendChild(activityItem);
+                    });
+                } else {
+                    activitiesList.innerHTML = '<div class="text-center text-muted">暂无活动记录</div>';
+                }
+                } else {
+                    console.error('Error:', response.message);
+                }
+            })
+        .catch(error => {
+            console.error('Error fetching system status:', error);
+        });
+    }
+
+// 页面加载完成后开始定期更新
+    document.addEventListener('DOMContentLoaded', function() {
+    // 立即更新一次
+        updateSystemStatus();
+    
+    // 每5秒更新一次
+        setInterval(updateSystemStatus, 5000);
+    });
+    </script>
+{% endblock %} 

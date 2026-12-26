@@ -1,0 +1,316 @@
+{% extends "base.html" %}
+
+{% block title %}性能评估 - 多模态融合检测系统{% endblock %}
+
+{% block header_title %}性能评估{% endblock %}
+
+{% block content %}
+			    <div class="row g-4 mb-4">
+    <!-- mAP对比雷达图 -->
+				    <div class="col-12 col-lg-6">
+					    <div class="app-card app-card-basic d-flex flex-column align-items-start shadow-sm">
+						    <div class="app-card-header p-3 border-bottom-0">
+						        <div class="row align-items-center gx-3">
+							        <div class="col-auto">
+								        <div class="app-icon-holder">
+                            <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-bar-chart" fill="currentColor">
+                                <path d="M4 11H2v3h2v-3zm5-4H7v7h2V7zm5-5h-2v12h2V2zm-2-1a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1h-2zM6 7a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7zm-5 4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1v-3z"/>
+										</svg>
+									</div>
+							        </div>
+							        <div class="col-auto">
+                        <h4 class="app-card-title">mAP对比</h4>
+							        </div>
+						        </div>
+						    </div>
+						    <div class="app-card-body px-4 w-100">
+                <canvas id="mapComparisonChart"></canvas>
+						    </div>
+					    </div>
+				    </div>
+                    
+    <!-- 不同尺度mAP柱状图 -->
+                    <div class="col-12 col-lg-6">
+                        <div class="app-card app-card-basic d-flex flex-column align-items-start shadow-sm">
+                            <div class="app-card-header p-3 border-bottom-0">
+                                <div class="row align-items-center gx-3">
+                                    <div class="col-auto">
+                                        <div class="app-icon-holder">
+                            <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-pentagon" fill="currentColor">
+                                <path d="M7.685 1.545a.5.5 0 0 1 .63 0l6.263 5.088a.5.5 0 0 1 .161.539l-2.362 7.479a.5.5 0 0 1-.476.349H3.366a.5.5 0 0 1-.476-.35L.581 7.172a.5.5 0 0 1 .161-.54l6.263-5.087ZM8 2.207l-5.5 4.467 1.917 6.069h7.166l1.917-6.069L8 2.207Z"/>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <div class="col-auto">
+                        <h4 class="app-card-title">不同尺度mAP对比</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="app-card-body px-4 w-100">
+                <canvas id="scaleMapRadarChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+    <!-- 类别精度对比折线图 -->
+                    <div class="col-12">
+                        <div class="app-card app-card-basic d-flex flex-column align-items-start shadow-sm">
+                            <div class="app-card-header p-3 border-bottom-0">
+                                <div class="row align-items-center gx-3">
+                                    <div class="col-auto">
+                                        <div class="app-icon-holder">
+                            <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-graph-up" fill="currentColor">
+                                <path d="M0 0h1v15h15v1H0V0zm14.817 3.113a.5.5 0 0 1 .07.704l-4.5 5.5a.5.5 0 0 1-.74.037L7.06 6.767l-3.656 5.027a.5.5 0 0 1-.808-.588l4-5.5a.5.5 0 0 1 .758-.06l2.609 2.61 4.15-5.073a.5.5 0 0 1 .704-.07z"/>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <div class="col-auto">
+                        <h4 class="app-card-title">类别精度对比</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="app-card-body px-4 w-100">
+                <canvas id="classPrecisionChart"></canvas>
+            </div>
+        </div>
+                            </div>
+
+    <!-- 模型性能指标圆环图 -->
+    <!-- <div class="col-12 col-lg-6">
+        <div class="app-card app-card-basic d-flex flex-column align-items-start shadow-sm">
+            <div class="app-card-header p-3 border-bottom-0">
+                <div class="row align-items-center gx-3">
+                    <div class="col-auto">
+                        <div class="app-icon-holder">
+                            <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-circle" fill="currentColor">
+                                <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <h4 class="app-card-title">模型性能指标</h4>
+                    </div>
+                </div>
+		    </div>
+            <div class="app-card-body px-4 w-100">
+                <canvas id="performanceMetricsChart"></canvas>
+	    </div>
+		    </div>
+    </div> -->
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // 获取模型比较数据
+    fetch('/api/model-comparison')
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === 'success') {
+                const comparisonData = data.data;
+                
+                // 1. mAP对比雷达图
+                const mapComparisonCtx = document.getElementById('mapComparisonChart').getContext('2d');
+                new Chart(mapComparisonCtx, {
+                    type: 'radar',
+                    data: {
+                        labels: ['mAP', 'mAP_50', 'mAP_75'],
+                        datasets: Object.entries(comparisonData)
+                            .map(([model, data], index) => ({
+                                label: model,
+                                data: [
+                                    data.mAP * 100,
+                                    data.mAP_50 * 100,
+                                    data.mAP_75 * 100
+                                ],
+                                backgroundColor: `rgba(${index * 50}, ${255 - index * 50}, ${index * 100}, 0.2)`,
+                                borderColor: `rgba(${index * 50}, ${255 - index * 50}, ${index * 100}, 1)`,
+                                borderWidth: 1
+                            }))
+                    },
+                    options: {
+                        responsive: true,
+                        scales: {
+                            r: {
+                                beginAtZero: true,
+                                max: 100,
+                                ticks: {
+                                    stepSize: 20
+                                }
+                            }
+                        },
+                        plugins: {
+                            title: {
+                                display: true,
+                                text: '模型mAP对比'
+                            }
+                        }
+                    }
+                });
+
+                // 2. 不同尺度mAP柱状图
+                const scaleMapRadarCtx = document.getElementById('scaleMapRadarChart').getContext('2d');
+                new Chart(scaleMapRadarCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: Object.entries(comparisonData)
+                            .filter(([model]) => !model.includes('YOLOv5') && !model.includes('YOLOv8'))
+                            .map(([model]) => model),
+                        datasets: [
+                            {
+                                label: 'mAP_s',
+                                data: Object.entries(comparisonData)
+                                    .filter(([model]) => !model.includes('YOLOv5') && !model.includes('YOLOv8'))
+                                    .map(([_, data]) => data.mAP_s * 100),
+                                backgroundColor: 'rgba(255, 99, 132, 0.5)',
+                                borderColor: 'rgba(255, 99, 132, 1)',
+                                borderWidth: 1
+                            },
+                            {
+                                label: 'mAP_m',
+                                data: Object.entries(comparisonData)
+                                    .filter(([model]) => !model.includes('YOLOv5') && !model.includes('YOLOv8'))
+                                    .map(([_, data]) => data.mAP_m * 100),
+                                backgroundColor: 'rgba(54, 162, 235, 0.5)',
+                                borderColor: 'rgba(54, 162, 235, 1)',
+                                borderWidth: 1
+                            },
+                            {
+                                label: 'mAP_l',
+                                data: Object.entries(comparisonData)
+                                    .filter(([model]) => !model.includes('YOLOv5') && !model.includes('YOLOv8'))
+                                    .map(([_, data]) => data.mAP_l * 100),
+                                backgroundColor: 'rgba(255, 206, 86, 0.5)',
+                                borderColor: 'rgba(255, 206, 86, 1)',
+                                borderWidth: 1
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                title: {
+                                    display: true,
+                                    text: 'mAP (%)'
+                                }
+                            }
+                        },
+                        plugins: {
+                            title: {
+                                display: true,
+                                text: '不同尺度mAP对比'
+                            }
+                        }
+                    }
+                });
+
+                // 3. 类别精度折线图
+                const classPrecisionCtx = document.getElementById('classPrecisionChart').getContext('2d');
+                
+                // 获取所有类别
+                const categories = new Set();
+                Object.entries(comparisonData).forEach(([model, data]) => {
+                    if (data.class_precision) {
+                        if (typeof data.class_precision === 'object' && !Array.isArray(data.class_precision)) {
+                            // 处理所有模型的class_precision对象
+                            Object.keys(data.class_precision).forEach(cat => categories.add(cat));
+                        }
+                    }
+                });
+
+                new Chart(classPrecisionCtx, {
+                    type: 'line',
+                    data: {
+                        labels: Array.from(categories),
+                        datasets: Object.entries(comparisonData)
+                            .filter(([model, data]) => data.class_precision) // 只显示有class_precision数据的模型
+                            .map(([model, data], index) => ({
+                                label: model,
+                                data: Array.from(categories).map(cat => {
+                                    if (data.class_precision) {
+                                        if (typeof data.class_precision === 'object' && !Array.isArray(data.class_precision)) {
+                                            // 处理YOLO-World和YOLO-World-v2的格式
+                                            if (typeof data.class_precision[cat] === 'number') {
+                                                return data.class_precision[cat] * 100;
+                                            }
+                                            // 处理YOLOv5和YOLOv8的格式
+                                            if (data.class_precision[cat]?.precision) {
+                                                return data.class_precision[cat].precision * 100;
+                                            }
+                                        }
+                                    }
+                                    return 0;
+                                }),
+                                borderColor: `rgba(${index * 50}, ${255 - index * 50}, ${index * 100}, 1)`,
+                                backgroundColor: `rgba(${index * 50}, ${255 - index * 50}, ${index * 100}, 0.1)`,
+                                borderWidth: 2,
+                                fill: false,
+                                tension: 0.4
+                            }))
+                    },
+                    options: {
+                        responsive: true,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                title: {
+                                    display: true,
+                                    text: '精度 (%)'
+                                }
+                            }
+                        },
+                        plugins: {
+                            title: {
+                                display: true,
+                                text: '类别精度对比'
+                            }
+                        }
+                    }
+                });
+
+//                 // 4. 模型性能指标圆环图
+//                 const performanceMetricsCtx = document.getElementById('performanceMetricsChart').getContext('2d');
+//                 const model = Object.keys(comparisonData)[0]; // 使用第一个模型的数据
+//                 const performanceData = comparisonData[model].performance || {};
+                
+//                 new Chart(performanceMetricsCtx, {
+//                     type: 'doughnut',
+//                     data: {
+//                         labels: ['预处理时间', '推理时间', '后处理时间'],
+//                         datasets: [{
+//                             data: [
+//                                 performanceData.preprocess_time_ms || 0,
+//                                 performanceData.inference_time_ms || 0,
+//                                 performanceData.postprocess_time_ms || 0
+//                             ],
+//                             backgroundColor: [
+//                                 'rgba(255, 99, 132, 0.5)',
+//                                 'rgba(54, 162, 235, 0.5)',
+//                                 'rgba(255, 206, 86, 0.5)'
+//                             ],
+//                             borderColor: [
+//                                 'rgba(255, 99, 132, 1)',
+//                                 'rgba(54, 162, 235, 1)',
+//                                 'rgba(255, 206, 86, 1)'
+//                             ],
+//                             borderWidth: 1
+//                         }]
+//                     },
+//                     options: {
+//                         responsive: true,
+//                         plugins: {
+//                             legend: {
+//                                 position: 'bottom'
+//                             }
+//                         }
+//                     }
+//                 });
+            }
+        });
+});
+</script>
+{% endblock %} 

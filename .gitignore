@@ -1,0 +1,47 @@
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# IDE and OS files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Runtime data and generated outputs
+runtime/
+frontend/runtime/
+frontend/uploads/
+frontend/datasets/
+frontend/static/uploads/
+frontend/static/results/
+frontend/static/models/
+demo_outputs/
+results/
+work_dirs/
+evaluation_results/
+
+# Datasets, checkpoints, and model weights
+backend/data/
+data/
+backend/checkpoints/
+checkpoints/
+pretrained_models/
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.bin
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Logs and temporary files
+*.log
+*.tmp
+

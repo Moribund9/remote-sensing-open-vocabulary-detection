@@ -1,0 +1,34 @@
+{
+    "models": [
+        {
+            "name": "YOLO-World",
+            "path": "models/YOLO-World",
+            "uploaded_at": "2025-06-08T01:09:22.013159",
+            "map": 55.60000000000001
+        },
+        {
+            "name": "YOLOv8s",
+            "path": "models/YOLOv8s",
+            "uploaded_at": "2025-06-08T01:27:04.195981",
+            "map": 52.300000000000004
+        },
+        {
+            "name": "YOLOv5s",
+            "path": "models/YOLOv5s",
+            "uploaded_at": "2025-06-08T01:27:25.708752",
+            "map": 47.099999999999994
+        },
+        {
+            "name": "YOLO-World-v1",
+            "path": "models/YOLO-World-v1",
+            "uploaded_at": "2025-06-08T01:27:52.148837",
+            "map": 55.50000000000001
+        },
+        {
+            "name": "YOLO-World-v2",
+            "path": "models/YOLO-World-v2",
+            "uploaded_at": "2025-06-08T01:28:08.733721",
+            "map": 58.699999999999996
+        }
+    ]
+}

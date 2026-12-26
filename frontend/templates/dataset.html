@@ -1,0 +1,322 @@
+{% extends "base.html" %}
+
+{% block title %}数据集管理 - 多模态融合检测系统{% endblock %}
+
+{% block header_title %}数据集管理{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- 数据集上传卡片 -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="card-title mb-0">上传数据集</h5>
+        </div>
+        <div class="card-body">
+            <form id="uploadForm" enctype="multipart/form-data">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="datasetName" class="form-label">数据集名称</label>
+                            <input type="text" class="form-control" id="datasetName" name="name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="datasetFile" class="form-label">数据集文件 (ZIP格式)</label>
+                            <input type="file" class="form-control" id="datasetFile" name="dataset" accept=".zip" required>
+                            <div class="form-text">请上传VOC格式的数据集压缩包，包含JPEGImages和Annotations目录</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">数据集划分比例</label>
+                            <div class="row">
+                                <div class="col">
+                                    <label for="trainRatio" class="form-label">训练集</label>
+                                    <input type="number" class="form-control" id="trainRatio" name="train_ratio" value="0.7" min="0" max="1" step="0.1" required>
+                                </div>
+                                <div class="col">
+                                    <label for="valRatio" class="form-label">验证集</label>
+                                    <input type="number" class="form-control" id="valRatio" name="val_ratio" value="0.2" min="0" max="1" step="0.1" required>
+                                </div>
+                                <div class="col">
+                                    <label for="testRatio" class="form-label">测试集</label>
+                                    <input type="number" class="form-control" id="testRatio" name="test_ratio" value="0.1" min="0" max="1" step="0.1" required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-success">
+                    <i class="fas fa-upload me-2"></i>上传数据集
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 数据集列表卡片 -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="card-title mb-0">数据集列表</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>数据集名称</th>
+                            <th>图像数量</th>
+                            <th>标注数量</th>
+                            <th>训练集</th>
+                            <th>验证集</th>
+                            <th>测试集</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="datasetList">
+                        <!-- 数据集列表将通过JavaScript动态加载 -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- 数据集详情模态框 -->
+    <div class="modal fade" id="datasetDetailModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">数据集详情</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>基本信息</h6>
+                            <table class="table table-sm">
+                                <tr>
+                                    <th>数据集名称</th>
+                                    <td id="detailName"></td>
+                                </tr>
+                                <tr>
+                                    <th>图像数量</th>
+                                    <td id="detailImages"></td>
+                                </tr>
+                                <tr>
+                                    <th>标注数量</th>
+                                    <td id="detailAnnotations"></td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>数据集划分</h6>
+                            <table class="table table-sm">
+                                <tr>
+                                    <th>训练集</th>
+                                    <td id="detailTrain"></td>
+                                </tr>
+                                <tr>
+                                    <th>验证集</th>
+                                    <td id="detailVal"></td>
+                                </tr>
+                                <tr>
+                                    <th>测试集</th>
+                                    <td id="detailTest"></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-12">
+                            <h6>类别列表</h6>
+                            <div id="detailClasses" class="d-flex flex-wrap gap-2">
+                                <!-- 类别标签将通过JavaScript动态加载 -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-12">
+                            <h6>数据集预览</h6>
+                            <div class="row" id="detailPreview">
+                                <!-- 预览图像将通过JavaScript动态加载 -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// 加载数据集列表
+function loadDatasets() {
+    fetch('/api/datasets')
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === 'success') {
+                const tbody = document.getElementById('datasetList');
+                tbody.innerHTML = '';
+                
+                data.data.forEach(dataset => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${dataset.name}</td>
+                        <td>${dataset.total_images}</td>
+                        <td>${dataset.total_annotations}</td>
+                        <td>${dataset.splits.train || 0}</td>
+                        <td>${dataset.splits.val || 0}</td>
+                        <td>${dataset.splits.test || 0}</td>
+                        <td>
+                            <button class="btn btn-sm btn-info me-2" onclick="showDatasetDetail('${dataset.name}')">
+                                <i class="fas fa-info-circle"></i>
+                            </button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteDataset('${dataset.name}')">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+        })
+        .catch(error => {
+            console.error('加载数据集列表失败:', error);
+            alert('加载数据集列表失败');
+        });
+}
+
+// 显示数据集详情
+function showDatasetDetail(datasetName) {
+    fetch(`/api/datasets/${datasetName}`)
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === 'success') {
+                const info = data.data.dataset_info;
+                
+                // 更新基本信息
+                document.getElementById('detailName').textContent = info.name;
+                document.getElementById('detailImages').textContent = info.total_images;
+                document.getElementById('detailAnnotations').textContent = info.total_annotations;
+                document.getElementById('detailTrain').textContent = info.splits.train || 0;
+                document.getElementById('detailVal').textContent = info.splits.val || 0;
+                document.getElementById('detailTest').textContent = info.splits.test || 0;
+                
+                // 更新类别列表
+                const classesDiv = document.getElementById('detailClasses');
+                classesDiv.innerHTML = '';
+                data.data.class_names.forEach(className => {
+                    const span = document.createElement('span');
+                    span.className = 'badge bg-primary';
+                    span.textContent = className;
+                    classesDiv.appendChild(span);
+                });
+                
+                // 加载预览图像
+                loadPreviewImages(datasetName);
+                
+                // 显示模态框
+                const modal = new bootstrap.Modal(document.getElementById('datasetDetailModal'));
+                modal.show();
+            }
+        })
+        .catch(error => {
+            console.error('加载数据集详情失败:', error);
+            alert('加载数据集详情失败');
+        });
+}
+
+// 加载预览图像
+function loadPreviewImages(datasetName) {
+    fetch(`/api/datasets/${datasetName}/splits/train`)
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === 'success') {
+                const previewDiv = document.getElementById('detailPreview');
+                previewDiv.innerHTML = '';
+                
+                // 只显示前6张图像
+                data.data.slice(0, 6).forEach(image => {
+                    const col = document.createElement('div');
+                    col.className = 'col-md-4 mb-3';
+                    col.innerHTML = `
+                        <div class="card">
+                            <img src="/static/datasets/${datasetName}/JPEGImages/${image.id}.jpg" 
+                                 class="card-img-top" alt="${image.id}">
+                            <div class="card-body">
+                                <p class="card-text small">
+                                    尺寸: ${image.width}x${image.height}<br>
+                                    目标数: ${image.objects.length}
+                                </p>
+                            </div>
+                        </div>
+                    `;
+                    previewDiv.appendChild(col);
+                });
+            }
+        })
+        .catch(error => {
+            console.error('加载预览图像失败:', error);
+        });
+}
+
+// 删除数据集
+function deleteDataset(datasetName) {
+    if (confirm(`确定要删除数据集 "${datasetName}" 吗？`)) {
+        fetch(`/api/datasets/${datasetName}`, {
+            method: 'DELETE'
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === 'success') {
+                alert('数据集删除成功');
+                loadDatasets();
+            } else {
+                alert(data.message || '删除失败');
+            }
+        })
+        .catch(error => {
+            console.error('删除数据集失败:', error);
+            alert('删除数据集失败');
+        });
+    }
+}
+
+// 处理数据集上传
+document.getElementById('uploadForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    const submitButton = this.querySelector('button[type="submit"]');
+    submitButton.disabled = true;
+    
+    fetch('/api/datasets', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.status === 'success') {
+            alert('数据集上传成功');
+            this.reset();
+            loadDatasets();
+        } else {
+            alert(data.message || '上传失败');
+        }
+    })
+    .catch(error => {
+        console.error('上传数据集失败:', error);
+        alert('上传数据集失败');
+    })
+    .finally(() => {
+        submitButton.disabled = false;
+    });
+});
+
+// 页面加载完成后加载数据集列表
+document.addEventListener('DOMContentLoaded', loadDatasets);
+</script>
+{% endblock %} 
